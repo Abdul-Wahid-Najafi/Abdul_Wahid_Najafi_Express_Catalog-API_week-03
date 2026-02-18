@@ -1,5 +1,6 @@
 const express = require("express");
-
+const { getProducts } = require("./controller/productsController");
+const { getCategories } = require("./controller/categoriesContorller");
 const app = express();
 app.use(express.json());
 
@@ -18,7 +19,7 @@ app.get("/products", (req, res) => {
       route: `get a products by id: search=${search}, limit=${limit}, offset=${offset}`,
     });
   }
-  return res.status(200).json({ route: "get all products" });
+  getProducts(req, res);
 });
 
 app.get("/products/:id", (req, res) => {
@@ -50,7 +51,7 @@ app.get("/categories", (req, res) => {
       route: `serching over categories: search=${search}, limit=${limit}, offset=${offset}`,
     });
   }
-  return res.status(200).json({ route: "get all categories" });
+  getCategories(req, res);
 });
 
 app.get("/categories/:id", (req, res) => {
