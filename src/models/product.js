@@ -6,4 +6,18 @@ function getAllProducts() {
   });
 }
 
-module.exports = { getAllProducts };
+function getProductById(id) {
+  let product;
+
+  products.forEach((pord) => {
+    if (pord.id === id) {
+      product = pord;
+    }
+  });
+
+  return new Promise((resolve) => {
+    resolve(product);
+  });
+}
+
+module.exports = { getAllProducts, getProductById };

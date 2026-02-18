@@ -1,6 +1,9 @@
 const express = require("express");
-const { getProducts } = require("./controller/productsController");
-const { getCategories } = require("./controller/categoriesContorller");
+const { getProducts, findProduct } = require("./controller/productsController");
+const {
+  getCategories,
+  findCategory,
+} = require("./controller/categoriesContorller");
 const app = express();
 app.use(express.json());
 
@@ -23,8 +26,8 @@ app.get("/products", (req, res) => {
 });
 
 app.get("/products/:id", (req, res) => {
-  const product = req.params.id;
-  return res.json({ route: `get a product by id: ${product}` });
+  const id = req.params.id;
+  findProduct(req, res, id);
 });
 
 app.post("/products", (req, res) => {
@@ -55,8 +58,8 @@ app.get("/categories", (req, res) => {
 });
 
 app.get("/categories/:id", (req, res) => {
-  const product = req.params.id;
-  return res.json({ route: `get a category by id: ${product}` });
+  const id = req.params.id;
+  findCategory(req, res, id);
 });
 
 app.post("/categories", (req, res) => {
