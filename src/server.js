@@ -1,8 +1,13 @@
 const express = require("express");
-const { getProducts, findProduct } = require("./controller/productsController");
+const {
+  getProducts,
+  findProduct,
+  deleteProduct,
+} = require("./controller/productsController");
 const {
   getCategories,
   findCategory,
+  deleteCategory,
 } = require("./controller/categoriesContorller");
 const app = express();
 app.use(express.json());
@@ -40,8 +45,8 @@ app.put("/products/:id", (req, res) => {
 });
 
 app.delete("/products/:id", (req, res) => {
-  const product = req.params.id;
-  return res.json({ route: `delete a product by id: ${product}` });
+  const id = req.params.id;
+  deleteProduct(req, res, id);
 });
 
 //////////////////////////////////////////////////////////////
@@ -72,8 +77,8 @@ app.put("/categories/:id", (req, res) => {
 });
 
 app.delete("/categories/:id", (req, res) => {
-  const product = req.params.id;
-  return res.json({ route: `delete a category by id: ${product}` });
+  const id = req.params.id;
+  deleteCategory(req, res, id);
 });
 
 //////////////////////////////////////////////////////////////

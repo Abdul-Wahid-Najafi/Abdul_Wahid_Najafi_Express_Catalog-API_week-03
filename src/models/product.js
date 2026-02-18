@@ -1,5 +1,5 @@
-const products = require("../../data/products.json");
-
+let products = require("../../data/products.json");
+const { writeToFile } = require("../lib/writeToFile");
 function getAllProducts() {
   return new Promise((resolve) => {
     resolve(products);
@@ -20,4 +20,12 @@ function getProductById(id) {
   });
 }
 
-module.exports = { getAllProducts, getProductById };
+function remove(id) {
+  return new Promise((resolve, reject) => {
+    products = products.filter((p) => p.id !== id);
+    writeToFile(products, "./data/products.json");
+    resolve();
+  });
+}
+
+module.exports = { getAllProducts, getProductById, remove };
