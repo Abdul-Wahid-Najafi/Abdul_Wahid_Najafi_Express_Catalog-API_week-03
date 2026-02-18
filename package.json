@@ -1,0 +1,16 @@
+{
+  "name": "Abdul_Wahid_Najafi_Express_product_services-week-03-",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "start": "node src/server.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "packageManager": "pnpm@10.28.2",
+  "dependencies": {
+    "express": "^5.2.1"
+  }
+}
