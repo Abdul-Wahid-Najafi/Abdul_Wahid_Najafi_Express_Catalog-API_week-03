@@ -47,4 +47,24 @@ function update(id, product) {
   });
 }
 
-module.exports = { getAllProducts, getProductById, remove, create, update };
+function search({ searchdata, limit, offset } = {}) {
+  let result = [...products];
+  if (searchdata) {
+    const term = searchdata.toLowerCase();
+    result = result.filter((p) => p.name.toLowerCase().includes(term));
+  }
+  const start = Number(offset) || 0;
+  const end = limit ? start + Number(limit) : undefined;
+  return new Promise((resolve) => {
+    resolve(result.slice(start, end));
+  });
+}
+
+module.exports = {
+  getAllProducts,
+  getProductById,
+  remove,
+  create,
+  update,
+  search,
+};

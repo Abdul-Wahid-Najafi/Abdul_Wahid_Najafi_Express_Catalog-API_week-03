@@ -94,10 +94,20 @@ async function updateProduct(req, res, id) {
   }
 }
 
+async function searchProduct(req, res, searchdata, limit, offset) {
+  const result = await Product.search({ searchdata, limit, offset });
+  if (!result) {
+    res.status(404).json({ error: "Product dose not exist" });
+  } else {
+    res.status(200).json(result);
+  }
+}
+
 module.exports = {
   getProducts,
   findProduct,
   deleteProduct,
   createProduct,
   updateProduct,
+  searchProduct,
 };

@@ -5,6 +5,7 @@ const {
   deleteProduct,
   createProduct,
   updateProduct,
+  searchProduct,
 } = require("./controller/productsController");
 const {
   getCategories,
@@ -12,6 +13,7 @@ const {
   deleteCategory,
   createCategory,
   updateCategory,
+  searchCategory,
 } = require("./controller/categoriesContorller");
 const app = express();
 app.use(express.json());
@@ -27,11 +29,11 @@ app.get("/health", (req, res) => {
 app.get("/products", (req, res) => {
   const { search, limit, offset } = req.query;
   if (search || limit || offset) {
-    return res.json({
-      route: `get a products by id: search=${search}, limit=${limit}, offset=${offset}`,
-    });
+    searchProduct(req, res, search, limit, offset);
+  } else {
+    console.log("this");
+    getProducts(req, res);
   }
-  getProducts(req, res);
 });
 
 app.get("/products/:id", (req, res) => {
@@ -59,11 +61,10 @@ app.delete("/products/:id", (req, res) => {
 app.get("/categories", (req, res) => {
   const { search, limit, offset } = req.query;
   if (search || limit || offset) {
-    return res.json({
-      route: `serching over categories: search=${search}, limit=${limit}, offset=${offset}`,
-    });
+    searchCategory(req, res, search, limit, offset);
+  } else {
+    getCategories(req, res);
   }
-  getCategories(req, res);
 });
 
 app.get("/categories/:id", (req, res) => {

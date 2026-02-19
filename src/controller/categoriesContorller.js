@@ -90,10 +90,19 @@ async function updateCategory(req, res, id) {
   }
 }
 
+async function searchCategory(req, res, searchdata, limit, offset) {
+  const result = await Category.search({ searchdata, limit, offset });
+  if (!result) {
+    res.status(404).json({ error: "Category dose not exist" });
+  } else {
+    res.status(200).json(result);
+  }
+}
 module.exports = {
   getCategories,
   findCategory,
   deleteCategory,
   createCategory,
   updateCategory,
+  searchCategory,
 };
