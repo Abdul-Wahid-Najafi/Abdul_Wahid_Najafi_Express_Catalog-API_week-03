@@ -1,4 +1,6 @@
 const Category = require("../models/category");
+const { findId } = require("../lib/findId");
+const { validateCategory } = require("../lib/validate");
 
 async function getCategories(req, res) {
   try {
@@ -40,4 +42,29 @@ async function deleteCategory(req, res, id) {
     console.log(error);
   }
 }
-module.exports = { getCategories, findCategory, deleteCategory };
+
+async function createCategory(req, res) {
+  try {
+    const { name } = req.body;
+    const id = findId("../../data/categories.json");
+    const category = {
+      id,
+      name,
+    };
+    const errors = validateCategory(category);
+    if (errors.length == 0) {
+      const newCategory = await Category.create(category);
+      res.status(201).json(newCategory);
+    } else {
+      res.status(422).json(errors);
+    }
+  } catch (error) {
+    console.log(error);
+  }
+}
+module.exports = {
+  getCategories,
+  findCategory,
+  deleteCategory,
+  createCategory,
+};

@@ -28,4 +28,13 @@ function remove(id) {
   });
 }
 
-module.exports = { getAllProducts, getProductById, remove };
+function create(product) {
+  return new Promise((resolve) => {
+    products.push(product);
+    writeToFile(products, "./data/products.json");
+
+    resolve(product);
+  });
+}
+
+module.exports = { getAllProducts, getProductById, remove, create };

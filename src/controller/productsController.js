@@ -1,4 +1,6 @@
 const Product = require("../models/product");
+const { validateProduct } = require("../lib/validate");
+const { findId } = require("../lib/findId");
 
 async function getProducts(req, res) {
   try {
@@ -41,4 +43,26 @@ async function deleteProduct(req, res, id) {
   }
 }
 
-module.exports = { getProducts, findProduct, deleteProduct };
+async function createProduct(req, res) {
+  try {
+    const { name, price, categoryId } = req.body;
+    const id = findId("../../data/products.json");
+    const product = {
+      id,
+      name,
+      price,
+      categoryId,
+    };
+    const errors = validateProduct(product);
+    if (errors.length == 0) {
+      const newProduct = await Product.create(product);
+      res.status(201).json(newProduct);
+    } else {
+      res.status(422).json(errors);
+    }
+  } catch (error) {
+    console.log(error);
+  }
+}
+
+module.exports = { getProducts, findProduct, deleteProduct, createProduct };

@@ -3,11 +3,13 @@ const {
   getProducts,
   findProduct,
   deleteProduct,
+  createProduct,
 } = require("./controller/productsController");
 const {
   getCategories,
   findCategory,
   deleteCategory,
+  createCategory,
 } = require("./controller/categoriesContorller");
 const app = express();
 app.use(express.json());
@@ -36,7 +38,7 @@ app.get("/products/:id", (req, res) => {
 });
 
 app.post("/products", (req, res) => {
-  return res.status(200).json({ route: "create new product" });
+  createProduct(req, res);
 });
 
 app.put("/products/:id", (req, res) => {
@@ -68,7 +70,7 @@ app.get("/categories/:id", (req, res) => {
 });
 
 app.post("/categories", (req, res) => {
-  return res.status(200).json({ route: "create new category" });
+  createCategory(req, res);
 });
 
 app.put("/categories/:id", (req, res) => {

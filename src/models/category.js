@@ -29,4 +29,13 @@ function remove(id) {
   });
 }
 
-module.exports = { getAllCategories, getCategoryById, remove };
+function create(category) {
+  return new Promise((resolve) => {
+    categories.push(category);
+    writeToFile(categories, "./data/categories.json");
+
+    resolve(category);
+  });
+}
+
+module.exports = { getAllCategories, getCategoryById, remove, create };
