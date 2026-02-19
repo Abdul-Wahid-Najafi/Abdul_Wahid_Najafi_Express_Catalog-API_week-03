@@ -46,7 +46,7 @@ async function deleteProduct(req, res, id) {
 async function createProduct(req, res) {
   try {
     const { name, price, categoryId } = req.body;
-    const id = findId("../../data/products.json");
+    const id = findId("product");
     const product = {
       id,
       name,

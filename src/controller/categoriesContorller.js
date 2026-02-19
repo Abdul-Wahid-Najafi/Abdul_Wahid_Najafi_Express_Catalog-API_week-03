@@ -46,7 +46,7 @@ async function deleteCategory(req, res, id) {
 async function createCategory(req, res) {
   try {
     const { name } = req.body;
-    const id = findId("../../data/categories.json");
+    const id = findId("category");
     const category = {
       id,
       name,
