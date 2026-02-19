@@ -62,9 +62,38 @@ async function createCategory(req, res) {
     console.log(error);
   }
 }
+
+async function updateCategory(req, res, id) {
+  const category = await Category.getCategoryById(id);
+  try {
+    if (!category) {
+      res
+        .status(404)
+        .json({ error: `category with id: ${id} dose not exist!` });
+    } else {
+      const { name } = req.body;
+      const categoryData = {
+        id,
+        name: name || category.name,
+      };
+      const errors = validateCategory(categoryData);
+
+      if (errors.length == 0) {
+        const updatedCategory = await Category.update(id, categoryData);
+        res.status(200).json(updatedCategory);
+      } else {
+        res.status(422).json(errors);
+      }
+    }
+  } catch (error) {
+    console.log(error);
+  }
+}
+
 module.exports = {
   getCategories,
   findCategory,
   deleteCategory,
   createCategory,
+  updateCategory,
 };

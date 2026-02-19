@@ -38,4 +38,14 @@ function create(category) {
   });
 }
 
-module.exports = { getAllCategories, getCategoryById, remove, create };
+function update(id, category) {
+  return new Promise((resolve) => {
+    const index = categories.findIndex((c) => c.id == id);
+    categories[index] = category;
+    writeToFile(categories, "./data/categories.json");
+
+    resolve(category);
+  });
+}
+
+module.exports = { getAllCategories, getCategoryById, remove, create, update };

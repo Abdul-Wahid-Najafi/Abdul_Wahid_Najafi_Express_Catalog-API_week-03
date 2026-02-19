@@ -37,4 +37,14 @@ function create(product) {
   });
 }
 
-module.exports = { getAllProducts, getProductById, remove, create };
+function update(id, product) {
+  return new Promise((resolve) => {
+    const index = products.findIndex((p) => p.id == id);
+    products[index] = product;
+    writeToFile(products, "./data/products.json");
+
+    resolve(product);
+  });
+}
+
+module.exports = { getAllProducts, getProductById, remove, create, update };
